@@ -1522,11 +1522,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3916813848245484498, guid: 741b1817ecfe54944bd21a42834fd04d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.1
+      value: -5.18
       objectReference: {fileID: 0}
     - target: {fileID: 3916813848245484498, guid: 741b1817ecfe54944bd21a42834fd04d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.25
+      value: -5.22
       objectReference: {fileID: 0}
     - target: {fileID: 3916813848245484498, guid: 741b1817ecfe54944bd21a42834fd04d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1563,6 +1563,26 @@ PrefabInstance:
     - target: {fileID: 5980642396293718942, guid: 741b1817ecfe54944bd21a42834fd04d, type: 3}
       propertyPath: m_Name
       value: Mario
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528950533126652737, guid: 741b1817ecfe54944bd21a42834fd04d, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528950533126652737, guid: 741b1817ecfe54944bd21a42834fd04d, type: 3}
+      propertyPath: m_GravityScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528950533126652737, guid: 741b1817ecfe54944bd21a42834fd04d, type: 3}
+      propertyPath: m_AngularDamping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9102092081472661229, guid: 741b1817ecfe54944bd21a42834fd04d, type: 3}
+      propertyPath: moveSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9102092081472661229, guid: 741b1817ecfe54944bd21a42834fd04d, type: 3}
+      propertyPath: jumpStrength
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

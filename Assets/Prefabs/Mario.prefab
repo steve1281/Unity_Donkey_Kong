@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8234068663073202839}
   - component: {fileID: 6528950533126652737}
   - component: {fileID: 6615595615624700701}
+  - component: {fileID: 9102092081472661229}
   m_Layer: 0
   m_Name: Mario
   m_TagString: Player
@@ -158,3 +159,15 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.65, y: 1}
   m_Direction: 0
+--- !u!114 &9102092081472661229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5980642396293718942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0480b4b2b1550984b9b25a08c441ef06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DonkeyKong.Player
