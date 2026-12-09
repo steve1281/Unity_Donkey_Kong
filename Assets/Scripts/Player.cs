@@ -14,6 +14,11 @@ namespace DonkeyKong
         private InputAction jumpAction;
         private Vector2 direction;
 
+        private Collider2D collider;
+        private Collider2D[] results;
+        private ContactFilter2D filter;
+        private bool grounded = true; //false;
+
 
         private Rigidbody2D rigidbody;
         private void Awake()
@@ -21,13 +26,19 @@ namespace DonkeyKong
             rigidbody = GetComponent<Rigidbody2D>();
             moveAction = InputSystem.actions.FindAction("Move");
             jumpAction = InputSystem.actions.FindAction("Jump");
+
+            collider = GetComponent<Collider2D>();
+            results = new Collider2D[4]; // how many things mario can collide with
+
         }
 
         private void Update()
         {
+            CheckCollision();
+
             Vector2 input = moveAction.ReadValue<Vector2>();
 
-            if (jumpAction.WasPressedThisFrame())
+            if (grounded && jumpAction.WasPressedThisFrame())
             {
                 direction = Vector2.up * jumpStrength;
             } else
@@ -35,7 +46,7 @@ namespace DonkeyKong
                 direction += Physics2D.gravity * Time.deltaTime;
             }
             direction.x = input.x * moveSpeed;
-            direction.y = Mathf.Max(direction.y, -1f);
+            if (grounded) direction.y = Mathf.Max(direction.y, -1f);
 
             //direction.y = input.y * moveSpeed;
 
@@ -54,6 +65,32 @@ namespace DonkeyKong
         {
             rigidbody.MovePosition(rigidbody.position + direction * Time.fixedDeltaTime);
         }
+        private void CheckCollision()
+        {
+            grounded = false;
 
+            Vector2 size = collider.bounds.size;
+            size.y += 0.1f; // make collider check a wee bit bigger
+            size.x /= 2f;   // make collider check thinner
+
+            int amount = Physics2D.OverlapBox(
+                             transform.position,
+                             size,
+                             0f,
+                             ContactFilter2D.noFilter,
+                             results);
+
+            for (int i = 0; i < amount; i++)
+            {
+                GameObject hit = results[i].gameObject;
+                if (hit.layer == Layers.Ground)
+                {
+                    grounded = hit.transform.position.y 
+                        < (transform.position.y - 0.5f);
+                    Physics2D.IgnoreCollision(collider, results[i], !grounded);
+                }
+            }
+
+        }
     }
 }
