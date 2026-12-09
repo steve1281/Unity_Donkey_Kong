@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 namespace DonkeyKong
 {
@@ -8,6 +9,13 @@ namespace DonkeyKong
 
         [SerializeField] private float jumpStrength = 1.0f;
         [SerializeField] private float moveSpeed = 1.0f;
+
+
+        private SpriteRenderer spriteRenderer;
+        [SerializeField] private Sprite[] runSprites;
+        private int spriteIndex;
+        [SerializeField] private Sprite climbSprite;
+        [SerializeField] private float frameDelay = 1f / 12f;
 
 
         private InputAction moveAction;
@@ -22,6 +30,17 @@ namespace DonkeyKong
 
 
         private Rigidbody2D rigidbody;
+
+        private void OnEnable()
+        {
+            //InvokeRepeating(nameof(AnimateSprite), 1f/12f, 1f/12f);
+            StartCoroutine(AnimateSprite());
+        }
+        private void OnDisable()
+        {
+            //CancelInvoke();
+            StopAllCoroutines();
+        }
         private void Awake()
         {
             rigidbody = GetComponent<Rigidbody2D>();
@@ -30,6 +49,9 @@ namespace DonkeyKong
 
             collider = GetComponent<Collider2D>();
             results = new Collider2D[4]; // how many things mario can collide with
+
+            spriteRenderer = GetComponent<SpriteRenderer>();
+
 
         }
 
@@ -105,6 +127,46 @@ namespace DonkeyKong
                 }
             }
 
+        }
+        private void AnimateSpriteOriginal()
+        {
+            if (climbing)
+            {
+                spriteRenderer.sprite = climbSprite;
+            } else if (direction.x !=0f)
+            {
+                spriteIndex++;
+                if (spriteIndex >= runSprites.Length)
+                {
+                    spriteIndex = 0;
+                }
+                spriteRenderer.sprite = runSprites[spriteIndex];
+            } else
+            {
+                spriteRenderer.sprite = runSprites[0];
+            }
+
+        }
+        private IEnumerator AnimateSprite()
+        {
+            while (true)
+            {
+                yield return new WaitForSecondsRealtime(frameDelay);
+
+                if (climbing)
+                {
+                    spriteRenderer.sprite = climbSprite;
+                }
+                else if (direction.x != 0f)
+                {
+                    spriteIndex = (spriteIndex + 1) % runSprites.Length;
+                    spriteRenderer.sprite = runSprites[spriteIndex];
+                }
+                else
+                {
+                    spriteRenderer.sprite = runSprites[0];
+                }
+            }
         }
     }
 }

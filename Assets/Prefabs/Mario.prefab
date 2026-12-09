@@ -173,3 +173,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DonkeyKong.Player
   jumpStrength: 4
   moveSpeed: 3
+  runSprites:
+  - {fileID: -8540619613172979209, guid: d7bf4c3696fe1ae44adf586b0b1e21ab, type: 3}
+  - {fileID: 9030281449398581296, guid: 7cbd769ca9bfcd84f99bb0b8f0c98fad, type: 3}
+  - {fileID: -8540619613172979209, guid: d7bf4c3696fe1ae44adf586b0b1e21ab, type: 3}
+  - {fileID: 4568459519408868020, guid: e451856d3e8d1d24a99b43e1174ac641, type: 3}
+  climbSprite: {fileID: -22975975188484428, guid: 6114349d96461e948a8101eb0ac34c41, type: 3}
