@@ -17,7 +17,8 @@ namespace DonkeyKong
         private Collider2D collider;
         private Collider2D[] results;
         private ContactFilter2D filter;
-        private bool grounded = true; //false;
+        private bool grounded = false; 
+        private bool climbing = false; 
 
 
         private Rigidbody2D rigidbody;
@@ -38,17 +39,25 @@ namespace DonkeyKong
 
             Vector2 input = moveAction.ReadValue<Vector2>();
 
-            if (grounded && jumpAction.WasPressedThisFrame())
+            if (climbing)
             {
-                direction = Vector2.up * jumpStrength;
-            } else
-            {
-                direction += Physics2D.gravity * Time.deltaTime;
+                direction.y = input.y * moveSpeed;
             }
+            else
+            {
+                if (grounded && jumpAction.WasPressedThisFrame())
+                {
+                    direction = Vector2.up * jumpStrength;
+                }
+                else
+                {
+                    direction += Physics2D.gravity * Time.deltaTime;
+                }
+            }
+
             direction.x = input.x * moveSpeed;
             if (grounded) direction.y = Mathf.Max(direction.y, -1f);
-
-            //direction.y = input.y * moveSpeed;
+            
 
             //Debug.Log($"Player::Update x:{direction.x}, y:{direction.y}");
 
@@ -67,7 +76,9 @@ namespace DonkeyKong
         }
         private void CheckCollision()
         {
+            climbing = false;
             grounded = false;
+
 
             Vector2 size = collider.bounds.size;
             size.y += 0.1f; // make collider check a wee bit bigger
@@ -88,6 +99,9 @@ namespace DonkeyKong
                     grounded = hit.transform.position.y 
                         < (transform.position.y - 0.5f);
                     Physics2D.IgnoreCollision(collider, results[i], !grounded);
+                } else if (hit.layer == Layers.Ladder)
+                {
+                    climbing = true;
                 }
             }
 

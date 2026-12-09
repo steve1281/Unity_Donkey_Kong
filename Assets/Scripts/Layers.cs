@@ -13,5 +13,6 @@ namespace DonkeyKong
 
         // Custom Layers
         public static readonly int Ground = LayerMask.NameToLayer("Ground");
+        public static readonly int Ladder = LayerMask.NameToLayer("Ladder");
     }
 }
