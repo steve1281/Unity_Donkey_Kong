@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace DonkeyKong
 {
@@ -6,6 +7,8 @@ namespace DonkeyKong
     {
         private int lives = 3;
         private int score = 0;
+        private int level = 0;
+
 
         private static GameManager instance;
         public static GameManager Instance { get => instance; private set => instance = value; }
@@ -30,14 +33,21 @@ namespace DonkeyKong
 
             lives = 3;
             score = 0;
-            // .. load level ... @todo
+            LoadLevel(1);
+            
         }
         public void LevelComplete()
         {
             Debug.Log("GameManager::LevelComplete called.");
             score += 1000; // apply level bonus
-
-            // ... load next level ... @todo
+            int nextlevel = level + 1;
+            if (nextlevel < SceneManager.sceneCountInBuildSettings)
+            {
+                LoadLevel(nextlevel);
+            } else
+            {
+                LoadLevel(1);
+            }
 
         }
         public void LevelFailed()
@@ -51,7 +61,21 @@ namespace DonkeyKong
             } else
             {
                 // ... reload current level 
+                LoadLevel(level);
             }
+        }
+
+        private async void LoadLevel(int index)
+        {
+            level = index;
+            Camera camera = Camera.main;
+            if (camera != null) // note: this will happen, in Preload
+            {
+                camera.cullingMask = 0;
+            }
+            await Awaitable.WaitForSecondsAsync(1f, destroyCancellationToken);
+            SceneManager.LoadScene(level);
+
         }
 
     }

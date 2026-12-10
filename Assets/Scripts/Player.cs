@@ -128,25 +128,6 @@ namespace DonkeyKong
             }
 
         }
-        private void AnimateSpriteOriginal()
-        {
-            if (climbing)
-            {
-                spriteRenderer.sprite = climbSprite;
-            } else if (direction.x !=0f)
-            {
-                spriteIndex++;
-                if (spriteIndex >= runSprites.Length)
-                {
-                    spriteIndex = 0;
-                }
-                spriteRenderer.sprite = runSprites[spriteIndex];
-            } else
-            {
-                spriteRenderer.sprite = runSprites[0];
-            }
-
-        }
         private IEnumerator AnimateSprite()
         {
             while (true)
@@ -171,6 +152,7 @@ namespace DonkeyKong
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
+            Physics2D.IgnoreCollision(collider,collision.collider,true);
             if (collision.gameObject.CompareTag(Tags.Obstacle))
             {
                 enabled = false;
@@ -180,6 +162,7 @@ namespace DonkeyKong
                 enabled = false;
                 GameManager.Instance.LevelComplete();
             }
+            Physics2D.IgnoreCollision(collider,collision.collider,false);
         }
     }
 }
