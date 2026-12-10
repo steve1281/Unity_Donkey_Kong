@@ -33,6 +33,7 @@ namespace DonkeyKong
 
             lives = 3;
             score = 0;
+            ScoreCanvas.Instance.SetScore(score);
             LoadLevel(1);
             
         }
@@ -42,6 +43,8 @@ namespace DonkeyKong
 
             Debug.Log("GameManager::LevelComplete called.");
             score += 1000; // apply level bonus
+            ScoreCanvas.Instance.SetScore(score);
+
             int nextlevel = level + 1;
             if (nextlevel < SceneManager.sceneCountInBuildSettings)
             {
@@ -82,6 +85,11 @@ namespace DonkeyKong
 
         }
 
+        public void BarrelEscaped()
+        {
+            score += 10;
+            ScoreCanvas.Instance.SetScore(score);
+        }
     }
     
 }
