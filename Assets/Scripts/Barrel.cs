@@ -15,7 +15,7 @@ namespace DonkeyKong
         {
             if (collision.gameObject.layer == Layers.Ground)
             {
-                Debug.Log("Barrel::onCollisionEnter2D  apply a force.");
+                //Debug.Log("Barrel::onCollisionEnter2D  apply a force.");
                 // note: .right refers to the direction of the red vector. 
                 // we rotated the platforms so the red vector points
                 // downhill.

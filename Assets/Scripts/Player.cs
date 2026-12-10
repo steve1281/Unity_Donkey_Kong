@@ -168,5 +168,18 @@ namespace DonkeyKong
                 }
             }
         }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            if (collision.gameObject.CompareTag(Tags.Obstacle))
+            {
+                enabled = false;
+                GameManager.Instance.LevelFailed();
+            } else if (collision.gameObject.CompareTag(Tags.Objective)) 
+            {
+                enabled = false;
+                GameManager.Instance.LevelComplete();
+            }
+        }
     }
 }
