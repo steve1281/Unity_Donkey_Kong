@@ -34,6 +34,7 @@ namespace DonkeyKong
             lives = 3;
             score = 0;
             ScoreCanvas.Instance.SetScore(score);
+            ScoreCanvas.Instance.SetLives(lives);
             LoadLevel(1);
             
         }
@@ -60,7 +61,9 @@ namespace DonkeyKong
             AudioManager.Instance.PlayDeathSFX();
 
             Debug.Log("GameManager::LevelFailed called.");
-            lives--; 
+            lives--;
+            ScoreCanvas.Instance.SetLives(lives);
+
             if (lives <=0)
             {
                 // game over

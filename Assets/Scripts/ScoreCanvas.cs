@@ -7,6 +7,7 @@ namespace DonkeyKong
     {
         [Header("UI Elements")]
         [SerializeField] private TextMeshProUGUI ScoreText;
+        [SerializeField] private TextMeshProUGUI LivesText;
 
         private static ScoreCanvas instance;
         public static ScoreCanvas Instance { get => instance; private set => instance = value; }
@@ -25,6 +26,10 @@ namespace DonkeyKong
         public void SetScore(int score)
         {
             ScoreText.text = score.ToString("000000");
+        }
+        public void SetLives(int lives)
+        {
+            LivesText.text = lives.ToString("00");
         }
     }
 }
