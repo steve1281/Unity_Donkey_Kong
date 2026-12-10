@@ -69,6 +69,7 @@ namespace DonkeyKong
             {
                 if (grounded && jumpAction.WasPressedThisFrame())
                 {
+                    AudioManager.Instance.PlayJumpSFX();
                     direction = Vector2.up * jumpStrength;
                 }
                 else

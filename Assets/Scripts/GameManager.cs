@@ -38,6 +38,8 @@ namespace DonkeyKong
         }
         public void LevelComplete()
         {
+            AudioManager.Instance.PlaySuccessSFX();
+
             Debug.Log("GameManager::LevelComplete called.");
             score += 1000; // apply level bonus
             int nextlevel = level + 1;
@@ -52,6 +54,8 @@ namespace DonkeyKong
         }
         public void LevelFailed()
         {
+            AudioManager.Instance.PlayDeathSFX();
+
             Debug.Log("GameManager::LevelFailed called.");
             lives--; 
             if (lives <=0)
