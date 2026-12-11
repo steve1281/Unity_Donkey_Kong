@@ -35,10 +35,7 @@
 - note: this is an old video (2020.3) so we will deviate a bit
 - as always, support the original author's work!
 
-
-
-
-# Crteate Project
+# Create Project
 - 2D, name it DonkeyKong
 - Close the Welcome Popup
 - delete A, Welcome
@@ -190,9 +187,6 @@ git commit --amend -m "Build initial prefabs"
 - (thats a very useful thing for me to know)
 
 # Building levels
-
-https://youtu.be/8qciEnDt-n8?t=732
-
 - rename A, Scenes, Sample Scene to Level 1
 - H, Main Camera
     - Background: Black
@@ -248,8 +242,8 @@ using UnityEngine.InputSystem;
             }
         }
 </pre>
-- save, iunity
-- drag tghe Player script onto Mario PREFAB!
+- save, unity
+- drag the Player script onto Mario PREFAB!
 - ok, back to the tutorial
 - open Player script
 - add a rigidbody
@@ -260,7 +254,7 @@ using UnityEngine.InputSystem;
             rigidbody = GetComponent<Rigidbody2D>();
         }
 </pre>
-- oh my, his input stuff is a wee bit outdated
+- author's input stuff is outdated
 - ok doke, lets modernise
 <pre style="background-color: #505050; color: #ffffff; padding:15px; margin:5px">
         public InputAction moveAction;
@@ -270,7 +264,6 @@ using UnityEngine.InputSystem;
 <pre style="background-color: #505050; color: #ffffff; padding:15px; margin:5px">
             moveAction = InputSystem.actions.FindAction("Move");
 </pre>
-
 - add to the Update
 <pre style="background-color: #505050; color: #ffffff; padding:15px; margin:5px">
         private void Update()
@@ -334,7 +327,7 @@ using UnityEngine.InputSystem;
 <pre style="background-color: #505050; color: #ffffff; padding:15px; margin:5px">
 [SerializeField] private float jumpStrength = 4.0f;
 </pre>
-- gah, we need to add some jazz
+- more modernisation
 <pre style="background-color: #505050; color: #ffffff; padding:15px; margin:5px">
       private InputAction jumpAction;
 ...
@@ -369,8 +362,8 @@ using UnityEngine.InputSystem;
 
 # Grounding
 - so are we on the ground?
-- open PLayer
-- add CHeckCollision method
+- open Player
+- add CheckCollision method
 <pre style="background-color: #505050; color: #ffffff; padding:15px; margin:5px">
     private Collider2D collider;
     private Collider2D[] results;
@@ -506,7 +499,7 @@ private bool grounded = false;
 ...
             if (grounded) direction.y = Mathf.Max(direction.y, -1f);
 </pre>
-- author doesnt want mario to bump his head. 
+- author doesn't want mario to bump his head. 
 - so, toggle collision 
 - in CheckCollision
 <pre style="background-color: #505050; color: #ffffff; padding:15px; margin:5px">
@@ -698,8 +691,6 @@ using System.Collections;
 
 
 # Barrels
-https://youtu.be/8qciEnDt-n8?t=3388
-
 - rclick A, Scripts; create Mono; name Spawner
 - open Spawner
 - I am going to ignore most of authors initial code
@@ -1280,16 +1271,6 @@ using TMPro;
 - hmm - still seing double deaths
 - anyway
 - <video src="056-Unity_Donkey_Kong_Demo.mp4" controls width="300">
-
-
-
-    
-# Attic
-<img src="056-AudioManager_Settings.png" width="500">
-
-<pre style="background-color: #505050; color: #ffffff; padding:15px; margin:5px"></pre>
-
-<video src="056-Unity_Donkey_Kong_Demo.mp4" controls width="300">
 
 
 
